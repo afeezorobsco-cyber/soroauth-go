@@ -59,8 +59,8 @@ is documented in [docs/labels.md](docs/labels.md).
 ## The ci-local manifest and classification vocabulary
 
 When a contributor adds a workflow job or step without classifying it in the
-manifest, `make ci-local` or `go test ./scripts/cilocal` fails with a
-message like:
+manifest, `make ci-local` or `go test ./scripts/cilocal` fails with a message
+like:
 
 ```text
 cilocal: the manifest and the CI workflows disagree, so a check could be missing from this run:

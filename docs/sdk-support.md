@@ -98,18 +98,18 @@ nobody can act on.
 
 ## Binding conformance
 
-The five language bindings (C, JVM, Node, Python and Rust) are all driven by
-the single committed corpus in `testdata/conformance/cases.json`. Each case is
-derived from a file under `testdata/vectors/`, and every binding emits the
-same NDJSON-shaped result for signing and inspection operations. Binding CI
-jobs compare those results against the Go oracle and fail on a disagreement,
-naming the binding and corpus case.
+The five language bindings (C, JVM, Node, Python and Rust) are all driven by the
+single committed corpus in `testdata/conformance/cases.json`. Each case is
+derived from a file under `testdata/vectors/`, and every binding emits the same
+NDJSON-shaped result for signing and inspection operations. Binding CI jobs
+compare those results against the Go oracle and fail on a disagreement, naming
+the binding and corpus case.
 
 This proves byte agreement at the level of the committed corpus. It does not
 prove a live network result or replace the host's ledger-side authorization
-checks. It deliberately cannot hide a bug shared by every offline implementation,
-and a failing deliberately-corrupted binding result must remain visible rather
-than being normalized or skipped.
+checks. It deliberately cannot hide a bug shared by every offline
+implementation, and a failing deliberately-corrupted binding result must remain
+visible rather than being normalized or skipped.
 
 ## For consumers
 

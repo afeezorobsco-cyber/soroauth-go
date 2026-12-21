@@ -10,20 +10,20 @@ this project adheres to
 
 - Fail `make ci-local-check` on an unclassified workflow step, gate every
   exported sentinel error on a test that produces it at run time, close the
-  supply-chain scanner's decode-to-exec and file-upload exfiltration gaps
-  with a fixture corpus for all twelve checks, and record a fresh testnet run
-  with transaction hashes and the RPC's protocol version. Repair the C ABI
-  binding so it compiles again. (#783, #784, #785, #786, #937)
+  supply-chain scanner's decode-to-exec and file-upload exfiltration gaps with a
+  fixture corpus for all twelve checks, and record a fresh testnet run with
+  transaction hashes and the RPC's protocol version. Repair the C ABI binding so
+  it compiles again. (#783, #784, #785, #786, #937)
 
 - Complete the browser passkey flow with credential-derived smart-account
-  addresses, and verify the resulting signed XDR entry using a pinned
-  Playwright virtual authenticator. (#829)
+  addresses, and verify the resulting signed XDR entry using a pinned Playwright
+  virtual authenticator. (#829)
 
 - Generate the TypeScript raw WASM response interfaces from the JSON-tagged Go
   response structs, and run a generated-types drift check in wasm CI. (#828)
 
-- Fix #807 and #810: clear Node and Rust gating advisories in the dependency
-  and supply-chain dependency gates. (#807, #810)
+- Fix #807 and #810: clear Node and Rust gating advisories in the dependency and
+  supply-chain dependency gates. (#807, #810)
 
 - Make release builds reproducible and verify every published binary, wasm
   artifact and container image from its tag; regenerate golden vectors in
