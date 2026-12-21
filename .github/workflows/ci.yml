@@ -324,7 +324,11 @@ jobs:
       - name: cargo test
         run: cargo test --workspace --locked
       - name: build every contract to wasm
-        run: cargo build --release --target wasm32v1-none --workspace --locked
+        # The same script the recording instructions use, so the bytes match
+        # the uploads in the committed RPC sessions (see build-wasm.sh).
+        run: |
+          ./build-wasm.sh
+          sha256sum target/wasm32v1-none/release/*.wasm
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
         with:
           go-version-file: go.mod
@@ -399,7 +403,11 @@ jobs:
         with:
           node-version: "22"
       - name: install the browser and its system libraries
+        # offline.test.mjs builds its contract-credential vector with the
+        # pinned reference SDK in testdata/gen, so that tree needs its
+        # node_modules too.
         run: |
+          (cd testdata/gen && npm ci)
           cd examples/browser-passkey
           npm ci
           npx playwright install --with-deps chromium
