@@ -239,51 +239,51 @@ func errorCode(err error) int {
 
 // errorMessage returns the human-readable message for a Go sentinel error.
 func errorMessage(err error) string {
-	switch err {
-	case nil:
+	switch {
+	case err == nil:
 		return ""
 	case errors.Is(err, soroauth.ErrSourceAccountCredentials):
-		return ErrSourceAccountCredentials.Error()
+		return soroauth.ErrSourceAccountCredentials.Error()
 	case errors.Is(err, soroauth.ErrUnsupportedCredentials):
-		return ErrUnsupportedCredentials.Error()
+		return soroauth.ErrUnsupportedCredentials.Error()
 	case errors.Is(err, soroauth.ErrNoMatchingCredentialNode):
-		return ErrNoMatchingCredentialNode.Error()
+		return soroauth.ErrNoMatchingCredentialNode.Error()
 	case errors.Is(err, soroauth.ErrDuplicateDelegate):
-		return ErrDuplicateDelegate.Error()
+		return soroauth.ErrDuplicateDelegate.Error()
 	case errors.Is(err, soroauth.ErrSignatureMismatch):
-		return ErrSignatureMismatch.Error()
+		return soroauth.ErrSignatureMismatch.Error()
 	case errors.Is(err, soroauth.ErrMissingSigner):
-		return ErrMissingSigner.Error()
+		return soroauth.ErrMissingSigner.Error()
 	case errors.Is(err, soroauth.ErrAlreadySigned):
-		return ErrAlreadySigned.Error()
+		return soroauth.ErrAlreadySigned.Error()
 	case errors.Is(err, soroauth.ErrInvalidExpiration):
-		return ErrInvalidExpiration.Error()
+		return soroauth.ErrInvalidExpiration.Error()
 	case errors.Is(err, soroauth.ErrTooManySignatures):
-		return ErrTooManySignatures.Error()
+		return soroauth.ErrTooManySignatures.Error()
 	case errors.Is(err, soroauth.ErrDecodeLimit):
-		return ErrDecodeLimit.Error()
+		return soroauth.ErrDecodeLimit.Error()
 	case errors.Is(err, soroauth.ErrNoInvokeOperation):
-		return ErrNoInvokeOperation.Error()
+		return soroauth.ErrNoInvokeOperation.Error()
 	case errors.Is(err, soroauth.ErrUnsupportedEnvelope):
-		return ErrUnsupportedEnvelope.Error()
+		return soroauth.ErrUnsupportedEnvelope.Error()
 	case errors.Is(err, soroauth.ErrUnsignedCredentialNode):
-		return ErrUnsignedCredentialNode.Error()
+		return soroauth.ErrUnsignedCredentialNode.Error()
 	case errors.Is(err, soroauth.ErrDelegatePlanUnmatched):
-		return ErrDelegatePlanUnmatched.Error()
+		return soroauth.ErrDelegatePlanUnmatched.Error()
 	case errors.Is(err, soroauth.ErrNonceAlreadyReserved):
-		return ErrNonceAlreadyReserved.Error()
+		return soroauth.ErrNonceAlreadyReserved.Error()
 	case errors.Is(err, soroauth.ErrNonceDuplicate):
-		return ErrNonceDuplicate.Error()
+		return soroauth.ErrNonceDuplicate.Error()
 	case errors.Is(err, soroauth.ErrSignerRotation):
-		return ErrSignerRotation.Error()
+		return soroauth.ErrSignerRotation.Error()
 	case errors.Is(err, soroauth.ErrMergePayloadMismatch):
-		return ErrMergePayloadMismatch.Error()
+		return soroauth.ErrMergePayloadMismatch.Error()
 	case errors.Is(err, soroauth.ErrMergeSignatureConflict):
-		return ErrMergeSignatureConflict.Error()
+		return soroauth.ErrMergeSignatureConflict.Error()
 	case errors.Is(err, soroauth.ErrHostRuleViolation):
-		return ErrHostRuleViolation.Error()
+		return soroauth.ErrHostRuleViolation.Error()
 	case errors.Is(err, soroauth.ErrDelegateDepthLimit):
-		return ErrDelegateDepthLimit.Error()
+		return soroauth.ErrDelegateDepthLimit.Error()
 	default:
 		return err.Error()
 	}
@@ -294,47 +294,47 @@ func errorMessage(err error) string {
 func goErrorMessage(code int) string {
 	switch code {
 	case int(SOROAUTH_ERR_SOURCE_ACCOUNT_CREDENTIALS):
-		return ErrSourceAccountCredentials.Error()
+		return soroauth.ErrSourceAccountCredentials.Error()
 	case int(SOROAUTH_ERR_UNSUPPORTED_CREDENTIALS):
-		return ErrUnsupportedCredentials.Error()
+		return soroauth.ErrUnsupportedCredentials.Error()
 	case int(SOROAUTH_ERR_NO_MATCHING_CREDENTIAL_NODE):
-		return ErrNoMatchingCredentialNode.Error()
+		return soroauth.ErrNoMatchingCredentialNode.Error()
 	case int(SOROAUTH_ERR_DUPLICATE_DELEGATE):
-		return ErrDuplicateDelegate.Error()
+		return soroauth.ErrDuplicateDelegate.Error()
 	case int(SOROAUTH_ERR_SIGNATURE_MISMATCH):
-		return ErrSignatureMismatch.Error()
+		return soroauth.ErrSignatureMismatch.Error()
 	case int(SOROAUTH_ERR_MISSING_SIGNER):
-		return ErrMissingSigner.Error()
+		return soroauth.ErrMissingSigner.Error()
 	case int(SOROAUTH_ERR_ALREADY_SIGNED):
-		return ErrAlreadySigned.Error()
+		return soroauth.ErrAlreadySigned.Error()
 	case int(SOROAUTH_ERR_INVALID_EXPIRATION):
-		return ErrInvalidExpiration.Error()
+		return soroauth.ErrInvalidExpiration.Error()
 	case int(SOROAUTH_ERR_TOO_MANY_SIGNATURES):
-		return ErrTooManySignatures.Error()
+		return soroauth.ErrTooManySignatures.Error()
 	case int(SOROAUTH_ERR_DECODE_LIMIT):
-		return ErrDecodeLimit.Error()
+		return soroauth.ErrDecodeLimit.Error()
 	case int(SOROAUTH_ERR_NO_INVOKE_OPERATION):
-		return ErrNoInvokeOperation.Error()
+		return soroauth.ErrNoInvokeOperation.Error()
 	case int(SOROAUTH_ERR_UNSUPPORTED_ENVELOPE):
-		return ErrUnsupportedEnvelope.Error()
+		return soroauth.ErrUnsupportedEnvelope.Error()
 	case int(SOROAUTH_ERR_UNSIGNED_CREDENTIAL_NODE):
-		return ErrUnsignedCredentialNode.Error()
+		return soroauth.ErrUnsignedCredentialNode.Error()
 	case int(SOROAUTH_ERR_DELEGE_PLAN_UNMATCHED):
-		return ErrDelegatePlanUnmatched.Error()
+		return soroauth.ErrDelegatePlanUnmatched.Error()
 	case int(SOROAUTH_ERR_NONCE_ALREADY_RESERVED):
-		return ErrNonceAlreadyReserved.Error()
+		return soroauth.ErrNonceAlreadyReserved.Error()
 	case int(SOROAUTH_ERR_NONCE_DUPLICATE):
-		return ErrNonceDuplicate.Error()
+		return soroauth.ErrNonceDuplicate.Error()
 	case int(SOROAUTH_ERR_SIGNER_ROTATION):
-		return ErrSignerRotation.Error()
+		return soroauth.ErrSignerRotation.Error()
 	case int(SOROAUTH_ERR_MERGE_PAYLOAD_MISMATCH):
-		return ErrMergePayloadMismatch.Error()
+		return soroauth.ErrMergePayloadMismatch.Error()
 	case int(SOROAUTH_ERR_MERGE_SIGNATURE_CONFLICT):
-		return ErrMergeSignatureConflict.Error()
+		return soroauth.ErrMergeSignatureConflict.Error()
 	case int(SOROAUTH_ERR_HOST_RULE_VIOLATION):
-		return ErrHostRuleViolation.Error()
+		return soroauth.ErrHostRuleViolation.Error()
 	case int(SOROAUTH_ERR_DELEGATE_DEPTH_LIMIT):
-		return ErrDelegateDepthLimit.Error()
+		return soroauth.ErrDelegateDepthLimit.Error()
 	default:
 		return "soroauth: unknown error code"
 	}
