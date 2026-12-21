@@ -488,7 +488,7 @@ func checkRustVersionReport() doctorCheck {
 	// Read rust-toolchain.toml
 	pinnedVersion := ""
 	if data, err := readFile("e2e/contracts/rust-toolchain.toml"); err == nil {
-if idx := strings.Index(string(data), "channel = "); idx >= 0 && idx+10 <= len(string(data)) {
+		if idx := strings.Index(string(data), "channel = "); idx >= 0 && idx+10 <= len(string(data)) {
 			rest := string(data)[idx+10:]
 			newlineIdx := strings.Index(rest, "\n")
 			if newlineIdx >= 0 {

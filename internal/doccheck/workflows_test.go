@@ -274,9 +274,9 @@ func TestCheckUsesRef(t *testing.T) {
 // and rejects what it forbids.
 func TestCheckContainerRef(t *testing.T) {
 	tests := []struct {
-		name    string
-		value   string
-		ok      bool
+		name  string
+		value string
+		ok    bool
 	}{
 		{"docker digest reference", "alpine@sha256:" + strings.Repeat("a", 64), true},
 		{"docker digest with ghcr.io", "ghcr.io/soroauth/soroauth-go@sha256:" + strings.Repeat("a", 64), true},
@@ -310,9 +310,9 @@ func TestCheckContainerRef(t *testing.T) {
 // and rejects what it forbids for docker references in run steps.
 func TestCheckRunDockerRef(t *testing.T) {
 	tests := []struct {
-		name    string
-		value   string
-		ok      bool
+		name  string
+		value string
+		ok    bool
 	}{
 		{"docker pull with digest", "docker pull alpine@sha256:" + strings.Repeat("a", 64), true},
 		{"docker pull with digest ghcr.io", "docker pull ghcr.io/soroauth/soroauth-go@sha256:" + strings.Repeat("a", 64), true},
