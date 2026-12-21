@@ -73,8 +73,14 @@ python_binding_version="$(read_toml_version bindings/python/pyproject.toml)"
 
 jvm_binding_version="unknown"
 if [ -f bindings/jvm/pom.xml ]; then
-	jvm_binding_version="$(mvn -f bindings/jvm/pom.xml help:evaluate -Dexpression=project.version -q 2>/dev/null | tail -1 || echo "unknown")"
-	[ -n "$jvm_binding_version" ] || jvm_binding_version="unknown"
+	# Read the project version from the pom directly (the <version> right
+	# after the project's own artifactId). Asking Maven for it printed a
+	# plugin-resolution error to stdout on a runner without the help plugin
+	# cached, and that error became the matrix value.
+	jvm_binding_version="$(sed -n '/<artifactId>soroauth-jvm<\/artifactId>/{n;s/.*<version>\([^<]*\)<\/version>.*/\1/p;}' bindings/jvm/pom.xml | head -1)"
+	case "$jvm_binding_version" in
+	'' | *[!0-9A-Za-z.+-]*) jvm_binding_version="unknown" ;;
+	esac
 fi
 
 # No generatedAt timestamp: the matrix records the current compatibility state,
