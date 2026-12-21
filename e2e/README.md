@@ -36,6 +36,12 @@ exact-expiration scenario may skip only when the transaction cannot be included
 at that exact ledger; if every scenario is skipped, the test command exits
 non-zero.
 
+Each complete testnet run also writes `runs/YYYY-MM-DD-HHMM.md`, created
+exclusively so it can never overwrite an earlier run; `RESULTS.md` always holds
+the latest. Every scenario row records its transaction hash, ledger, the RPC's
+reported protocol version and the credential arm decoded from the submitted
+envelope.
+
 ## Choosing a network
 
 The suite is not compiled for one network: `SOROAUTH_RPC_URL` selects the RPC,
