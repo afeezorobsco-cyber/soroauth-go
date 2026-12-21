@@ -599,6 +599,7 @@
     "testdata/vectors",
     "e2e/RESULTS.md",
     "e2e/RESULTS.local.md",
+    "e2e/runs/**",
     "e2e/contracts/target",
     "wasm/dist",
     "bin",
